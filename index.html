@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Local Music Player</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <aside id="side">
+    <h1>♫ Local Player</h1>
+    <nav id="nav"></nav>
+    <button id="newPl" class="btn">+ New playlist</button>
+
+    <div class="group">
+      <label class="btn">Add MP3 files<input id="fileIn" type="file" accept="audio/*,.mp3" multiple hidden></label>
+      <label class="btn">Add folder<input id="dirIn" type="file" webkitdirectory multiple hidden></label>
+    </div>
+
+    <div class="group">
+      <button id="expBackup" class="btn">Backup library (JSON)</button>
+      <label class="btn">Import backup / playlist<input id="impIn" type="file" accept=".json,.m3u,.m3u8" hidden></label>
+      <button id="expM3u" class="btn">Export current list (M3U)</button>
+      <button id="expJson" class="btn">Export current list (JSON)</button>
+    </div>
+
+    <div class="group">
+      <label>Crossfade: <b id="cfVal">0s</b>
+        <input id="cf" type="range" min="0" max="12" step="0.5" value="0">
+      </label>
+      <small>0s = gapless</small>
+    </div>
+  </aside>
+
+  <main>
+    <section id="filters">
+      <input data-k="q" type="search" placeholder="Search title, artist, album, tags…">
+      <select data-k="artist" id="f-artist"></select>
+      <select data-k="album" id="f-album"></select>
+      <select data-k="genre" id="f-genre"></select>
+      <select data-k="year" id="f-year"></select>
+      <select data-k="br" id="f-br">
+        <option value="">Bitrate</option>
+        <option value="128">≥ 128 kbps</option>
+        <option value="192">≥ 192 kbps</option>
+        <option value="256">≥ 256 kbps</option>
+        <option value="320">≥ 320 kbps</option>
+      </select>
+      <select data-k="tag" id="f-tag"></select>
+      <button id="clearF">Clear</button>
+    </section>
+
+    <section id="head">
+      <h2 id="viewTitle"></h2>
+      <span id="count"></span>
+      <span id="plTools" hidden>
+        <button id="plRename">Rename</button>
+        <button id="plDelete">Delete playlist</button>
+      </span>
+      <span class="spacer"></span>
+      <button id="selAll">Select all</button>
+      <button id="selMissing">Select missing metadata</button>
+    </section>
+
+    <section id="bulk" hidden>
+      <b id="selN"></b>
+      <button data-b="edit">Edit metadata</button>
+      <button data-b="play">Play</button>
+      <button data-b="next">Play next</button>
+      <button data-b="queue">Add to queue</button>
+      <button data-b="fav">★ Favorite</button>
+      <select id="bulkPl"></select>
+      <button data-b="del">Delete from library</button>
+      <button data-b="clear">Clear selection</button>
+    </section>
+
+    <div id="list"></div>
+  </main>
+
+  <footer id="player">
+    <div id="np">
+      <img id="pArt" alt="">
+      <div class="meta"><div id="pTitle">Nothing playing</div><div id="pSub"></div></div>
+    </div>
+    <div id="ctl">
+      <div class="btns">
+        <button id="bShuf" title="Shuffle">🔀</button>
+        <button id="bPrev" title="Previous">⏮</button>
+        <button id="bPlay" title="Play/Pause">▶</button>
+        <button id="bNext" title="Next">⏭</button>
+        <button id="bRep" title="Repeat">🔁</button>
+      </div>
+      <div class="seek">
+        <span id="tCur">0:00</span>
+        <input id="seek" type="range" min="0" max="1000" value="0">
+        <span id="tDur">0:00</span>
+      </div>
+    </div>
+    <div id="vol">🔊 <input id="volume" type="range" min="0" max="1" step="0.01" value="0.8"></div>
+  </footer>
+</div>
+
+<dialog id="editDlg">
+  <form id="editForm" method="dialog">
+    <h3 id="editTitle">Edit</h3>
+    <label>Title <input name="ttl"></label>
+    <label>Artist <input name="artist"></label>
+    <label>Album <input name="album"></label>
+    <label>Genre <input name="genre"></label>
+    <label>Year <input name="year" inputmode="numeric" maxlength="4"></label>
+    <label>Custom tags (comma separated) <input name="tags"></label>
+    <label id="onlyRow" class="chk"><input type="checkbox" name="onlyEmpty" checked> Only fill empty fields</label>
+    <small id="editHint"></small>
+    <menu>
+      <button type="button" id="cancelEdit">Cancel</button>
+      <button type="submit" id="saveEdit">Save</button>
+    </menu>
+  </form>
+</dialog>
+
+<div id="toast"></div>
+<script src="script.js"></script>
+</body>
+</html>
